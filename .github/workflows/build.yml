@@ -5,7 +5,7 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
-      - run: xcrun --sdk iphoneos clang -arch arm64 -dynamiclib -miphoneos-version-min=15.0 -framework Foundation -install_name @rpath/libHello.dylib hello.m -o libHello.dylib
+      - run: xcrun --sdk iphoneos clang -arch arm64 -dynamiclib -miphoneos-version-min=15.0 -framework Foundation -framework UIKit -fobjc-arc -install_name @rpath/libHello.dylib hello.m -o libHello.dylib
       - uses: actions/upload-artifact@v6
         with:
           name: libHello
